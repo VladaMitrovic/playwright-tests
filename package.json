@@ -1,0 +1,23 @@
+{
+  "scripts": {
+    "test": "npx playwright test",
+    "debug": "npx playwright test --debug --project=chromium",
+    "ui": "npx playwright test --ui",
+    "report": "npx playwright show-report",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc -p tsconfig.json --strict"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^6.7.3",
+    "@playwright/test": "^1.57.0",
+    "@types/dotenv": "^8.2.3",
+    "@types/node": "^20.11.0",
+    "dotenv": "^16.6.1",
+    "eslint": "^9.39.2",
+    "simple-git-hooks": "^2.11.1"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npm run typecheck && npm run lint"
+  }
+}
